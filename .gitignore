@@ -1,0 +1,41 @@
+# Secrets — NEVER commit these
+.env
+*.pem
+*.key
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Bank statement files — real financial data should never be in git
+sample_data/
+*.pdf
+*.csv
+*.xlsx
+*.xls
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test & coverage reports
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Docker
+*.log
