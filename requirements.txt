@@ -4,7 +4,9 @@ pandas==2.2.2               # Data manipulation for CSV/Excel files
 openpyxl==3.1.5             # Read/write Excel (.xlsx) files (pandas needs this)
 
 # ── LLM ───────────────────────────────────────────────────────────────────────
-anthropic==0.34.0           # Official Anthropic SDK to call Claude API
+groq==0.11.0                # Groq SDK — free tier, fast inference (Llama 3.3 70B)
+# google-generativeai==0.8.3  # Swap to Gemini when quota is available
+# anthropic==0.34.0            # Swap to Claude when you get API credits
 
 # ── API ───────────────────────────────────────────────────────────────────────
 fastapi==0.115.0            # Modern, fast web framework for building REST APIs
