@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+
+  db:
+    image: postgres:16                  # Official PostgreSQL image, version 16
+    container_name: bank_agent_db       # A friendly name so we can reference it easily
+    environment:
+      POSTGRES_DB:       bankagent      # Name of the database to create
+      POSTGRES_USER:     bankuser       # Username
+      POSTGRES_PASSWORD: bankpass123    # Password (fine for local dev, use secrets in prod)
+    ports:
+      - "5432:5432"                     # Expose postgres port to your laptop
+                                        # Format: "host_port:container_port"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data   # Persist data between restarts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bankuser -d bankagent"]
+      interval: 10s       # Check every 10 seconds
+      timeout: 5s         # Fail if no response in 5s
+      retries: 5          # Mark unhealthy after 5 consecutive failures
+
+# Named volume — Docker manages where this lives on disk
+# Data survives: docker-compose restart, docker-compose stop
+# Data is removed only if you run: docker-compose down -v
+volumes:
+  postgres_data:
