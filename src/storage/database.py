@@ -144,6 +144,7 @@ class Transaction(Base):
             'amount':      self.amount,
             'category':    self.category,
             'balance':     self.balance,
+            'source_file': self.source_file,
         }
 
 
