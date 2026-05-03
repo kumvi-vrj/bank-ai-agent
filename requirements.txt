@@ -1,0 +1,31 @@
+# ── File Parsing ──────────────────────────────────────────────────────────────
+pdfplumber==0.11.4          # Extract tables and text from PDF bank statements
+pandas==2.2.2               # Data manipulation for CSV/Excel files
+openpyxl==3.1.5             # Read/write Excel (.xlsx) files (pandas needs this)
+
+# ── LLM ───────────────────────────────────────────────────────────────────────
+anthropic==0.34.0           # Official Anthropic SDK to call Claude API
+
+# ── API ───────────────────────────────────────────────────────────────────────
+fastapi==0.115.0            # Modern, fast web framework for building REST APIs
+uvicorn==0.30.6             # ASGI server that runs FastAPI
+python-multipart==0.0.12    # Required for FastAPI file upload support
+
+# ── Database ──────────────────────────────────────────────────────────────────
+psycopg2-binary==2.9.9      # PostgreSQL driver for Python
+sqlalchemy==2.0.35          # ORM — write Python instead of raw SQL
+
+# ── Frontend ──────────────────────────────────────────────────────────────────
+streamlit==1.38.0           # Build interactive web UI in pure Python
+plotly==5.24.1              # Interactive charts (pie, bar, line graphs)
+
+# ── Monitoring ────────────────────────────────────────────────────────────────
+prometheus-fastapi-instrumentator==7.0.0  # Auto-expose /metrics endpoint for Prometheus
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1        # Load .env file into environment variables
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest==8.3.3               # Test framework
+pytest-asyncio==0.24.0      # Async test support for FastAPI endpoints
+httpx==0.27.2               # HTTP client used to test FastAPI in tests
