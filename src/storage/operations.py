@@ -12,7 +12,7 @@ database.py — the operations logic stays the same.
 
 from sqlalchemy.orm import Session
 from sqlalchemy import func, asc, desc, case
-from datetime import date
+from datetime import date, datetime
 from typing import List, Dict, Optional
 import logging
 
@@ -67,8 +67,15 @@ def save_transactions(
             continue
 
         # ── Create and Save ────────────────────────────────────────────────
+        # Convert date string "2024-01-15" to a Python date object.
+        # PostgreSQL accepts strings, but SQLite (used in tests) requires
+        # a real date object. Converting here makes the code portable.
+        raw_date = txn_data['date']
+        if isinstance(raw_date, str):
+            raw_date = datetime.strptime(raw_date, '%Y-%m-%d').date()
+
         txn = Transaction(
-            date        = txn_data['date'],
+            date        = raw_date,
             description = txn_data['description'],
             amount      = txn_data['amount'],
             category    = txn_data.get('category', 'Other'),
